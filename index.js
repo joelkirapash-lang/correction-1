@@ -6,10 +6,10 @@ const weatherApi = "https://api.weather.gov/alerts/active?area="
 function displayAlerts(data) {
 
     const alertDisplay = document.getElementById('alerts-display')
-    const errorMeesage = document.getElementById('error-message')
+    const errorMessage = document.getElementById('error-message')
 
-    errorMeesage.classList.add('hidden');
-    errorMeesage.textContent = ""; 
+    errorMessage.classList.add('hidden');
+    errorMessage.textContent = ""; 
 
     
     alertDisplay.innerHTML = "";
@@ -36,23 +36,23 @@ function displayAlerts(data) {
 
 
 async function fetchWeatherAlerts() {
-    const stateFech = document.getElementById('state-input')
-    const abbr = stateFech.value
-    const errorMeesage = document.getElementById('error-message');
+    const stateInput = document.getElementById('state-input')
+    const abbr = stateInput.value
+    const errorMessage = document.getElementById('error-message');
     try {
     const response = await fetch(`${weatherApi}${abbr}`)
     if(!response.ok){
-        throw error(`Error fetching data,${response.status}`)
+        throw new Error(`Error fetching data,${response.status}`)
     }
     const data = await response.json();
 
-        stateFech.value = '';
+        stateInput.value = '';
         
         displayAlerts(data);
 
     } catch (error) {
-        errorMeesage.classList.remove('hidden');
-        errorMeesage.textContent = error.message; 
+        errorMessage.classList.remove('hidden');
+        errorMessage.textContent = error.message; 
         console.error('Error fetching data', error);
     }
         
